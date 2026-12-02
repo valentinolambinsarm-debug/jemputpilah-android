@@ -1,15 +1,59 @@
 # JemputPilah
 
-Aplikasi Flutter untuk edukasi pengolahan sampah organik, penjemputan sampah anorganik/residu, dan marketplace produk daur ulang.
+**Aplikasi Pengelolaan Sampah Berbasis Mobile**
 
-## Menyiapkan backend
+JemputPilah merupakan aplikasi mobile yang dibuat menggunakan **Flutter dan Dart** untuk membantu masyarakat dalam mengelola sampah. Aplikasi ini menyediakan informasi edukasi mengenai sampah organik, layanan penjemputan sampah anorganik dan residu, serta marketplace untuk produk daur ulang.
 
-Backend memerlukan Node.js 22 atau lebih baru. Dari folder proyek:
+Proyek ini dibuat untuk memenuhi tugas **Ujian Tengah Semester (UTS) Pemrograman Mobile 2**.
+
+## Anggota Kelompok
+
+1. **Valentino Lambinsar Marpaung** — 24552011207
+2. **Sazkia Putri Febrian** — 24552011353
+3. **Sari Anik** — 24552011174
+
+## Fitur Aplikasi
+
+Beberapa fitur yang tersedia dalam aplikasi JemputPilah:
+
+- **Edukasi Sampah:** Informasi dan edukasi mengenai pengolahan sampah organik.
+- **Penjemputan Sampah:** Layanan pengajuan penjemputan sampah anorganik dan residu.
+- **Marketplace:** Tempat melihat dan membeli produk hasil daur ulang.
+- **Login dan Registrasi:** Pengelolaan akun pengguna berdasarkan peran.
+- **Dashboard Admin:** Pengelolaan akun penjual dan mitra.
+- **Poin Pengguna:** Poin diberikan setelah mitra menyelesaikan penjemputan dan memasukkan berat sampah aktual.
+
+## Teknologi yang Digunakan
+
+- Flutter
+- Dart
+- Node.js
+- Express.js
+- SQLite
+- Gemini API (untuk fitur AI)
+
+## Cara Menjalankan Aplikasi
+
+### 1. Persiapan
+
+Pastikan beberapa kebutuhan berikut sudah terpasang:
+
+- Flutter SDK
+- Dart SDK
+- Android Studio dan Android SDK
+- JDK
+- Node.js versi 22 atau lebih baru
+
+### 2. Menyiapkan Backend
+
+Buka terminal pada folder utama proyek, kemudian jalankan:
 
 **Windows (PowerShell):**
 
 ```powershell
-if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+if (-not (Test-Path backend\.env)) {
+    Copy-Item backend\.env.example backend\.env
+}
 ```
 
 **Linux / macOS:**
@@ -18,13 +62,14 @@ if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env
 cp -n backend/.env.example backend/.env
 ```
 
-Isi/tambahkan `backend/.env` dengan Gemini API key (opsional untuk fitur AI), JWT secret acak minimal 32 karakter, email admin, dan password admin minimal 12 karakter. Contoh membuat secret:
+Selanjutnya, buka `backend/.env` dan isi konfigurasi yang diperlukan, seperti:
 
-```bash
-node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
-```
+- Gemini API Key (opsional).
+- JWT Secret.
+- Email admin.
+- Password admin.
 
-Jalankan backend:
+Setelah konfigurasi selesai, jalankan backend:
 
 ```bash
 cd backend
@@ -32,46 +77,69 @@ npm install
 npm start
 ```
 
-Backend menyediakan pemeriksaan kesehatan di `http://localhost:3000/health`. Database SQLite tersimpan di `backend/data/` dan tidak ikut masuk Git.
+Backend berjalan pada port `3000`. Untuk memastikan backend aktif, buka:
 
-Kode backend dipisah berdasarkan tanggung jawab: `server.js` untuk komposisi aplikasi, `config.js` untuk konfigurasi, `database.js` untuk SQLite, `auth-service.js` untuk autentikasi/otorisasi, dan `routes/` untuk endpoint per fitur.
+```text
+http://localhost:3000/health
+```
 
-## Menjalankan aplikasi di Windows
+### 3. Menjalankan Aplikasi Flutter
 
-1. Pastikan Flutter SDK (`flutter doctor`), Android Studio / Android SDK, dan JDK sudah terpasang.
-2. Pastikan `android/local.properties` sesuai lokasi di Windows (contoh default):
-   ```properties
-   sdk.dir=C:\\Users\\<USER>\\AppData\\Local\\Android\\Sdk
-   flutter.sdk=C:\\src\\flutter
-   ```
-3. Di terminal lain, dari folder proyek:
+Buka terminal baru pada folder utama proyek, lalu jalankan:
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-URL default `http://10.0.2.2:3000` digunakan di Android Emulator (dan otomatis `http://localhost:3000` jika dijalankan di desktop/web). Untuk menjalankan di HP fisik, gunakan alamat IP komputer yang dapat dijangkau HP:
+Jika menggunakan HP Android, pastikan perangkat sudah terhubung ke komputer dan USB Debugging aktif.
+
+Untuk menghubungkan aplikasi di HP fisik dengan backend komputer, gunakan alamat IP komputer:
 
 ```bash
-flutter run --dart-define=BACKEND_URL=http://ALAMAT_IP_KOMPUTER:3000/api/chat
+flutter run --dart-define=BACKEND_URL=http://ALAMAT_IP_KOMPUTER:3000
 ```
 
-Pastikan HP dan komputer berada di jaringan yang sama dan Windows Defender Firewall mengizinkan koneksi masuk ke port `3000` (Node.js).
+Pastikan HP dan komputer terhubung ke jaringan yang sama.
 
-## Akun dan peran
+## Akun dan Hak Akses
 
-- Pelanggan dapat langsung mendaftar; jadwal penjemputan tersimpan di backend.
-- Akun penjual dan mitra harus disetujui admin sebelum dapat masuk.
-- Akun admin dibuat dari `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di konfigurasi backend; admin tidak dapat didaftarkan dari aplikasi.
-- Jika password admin di `.env` diubah setelah admin pernah dibuat, sinkronkan password database dengan menjalankan `npm run admin:reset` dari folder `backend`. Perintah ini dapat dijalankan saat backend sedang hidup dan menggunakan lokasi database yang sama.
-- Token login hanya disimpan selama aplikasi berjalan. Keluar atau menjalankan ulang aplikasi mengharuskan login kembali.
-- Poin diberikan setelah mitra menyelesaikan penjemputan dan memasukkan berat aktual. Checkout marketplace dan metode pembayarannya masih simulasi.
+Aplikasi memiliki beberapa jenis pengguna:
 
-## Build dan pengujian
+- **Pelanggan:** Dapat membuat akun dan mengajukan penjemputan sampah.
+- **Penjual:** Akun harus mendapatkan persetujuan admin sebelum dapat digunakan.
+- **Mitra:** Bertugas melakukan penjemputan dan memasukkan berat sampah yang telah diambil.
+- **Admin:** Mengelola persetujuan akun penjual dan mitra.
+
+Akun admin dibuat melalui konfigurasi backend dan tidak dapat didaftarkan langsung melalui aplikasi.
+
+## Pengujian
+
+Untuk melakukan pemeriksaan kode Flutter, jalankan:
 
 ```bash
 flutter analyze
+```
+
+Untuk menjalankan pengujian:
+
+```bash
 flutter test
+```
+
+Untuk membuat file APK versi debug:
+
+```bash
 flutter build apk --debug
 ```
+
+## Catatan
+
+Beberapa bagian aplikasi, seperti checkout marketplace dan metode pembayaran, masih berupa simulasi untuk keperluan pengembangan dan pengujian proyek.
+
+Database menggunakan SQLite dan disimpan di dalam folder `backend/data/`.
+
+---
+
+**UTS Pemrograman Mobile 2**  
+**Pengembangan Aplikasi Mobile Menggunakan Flutter dan Dart**
