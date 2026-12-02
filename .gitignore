@@ -1,0 +1,43 @@
+.dart_tool/
+.env.json
+backend/.env
+backend/data/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+android/.gradle/
+android/local.properties
+ios/Flutter/.last_build_id
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+
+# Node.js backend
+node_modules/
+**/node_modules/
+npm-debug.log*
+*.log
+
+# Environment dan secret
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Android signing keys
+android/key.properties
+*.jks
+*.keystore
+
+# Flutter generated files
+ios/Pods/
+macos/Pods/
+
+# IDE
+.idea/
+*.iml
